@@ -1,0 +1,234 @@
+/* ---------- Colors & basic tokens ---------- */
+:root {
+  --text: #f5ecff;
+  --lilac: #d8b4fe;
+  --lilac-dim: #b79be0;
+
+  --pink: #ff4fa3;
+  --violet: #8b5cf6;
+
+  --glass-border: rgba(255, 255, 255, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Page background: dark purple with two soft glowing blobs */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.50), transparent 45%),
+    radial-gradient(circle at 85% 88%, rgba(255, 79, 163, 0.42), transparent 45%),
+    #12061f;
+  background-attachment: fixed;
+  font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------- Calculator body (frosted glass) ---------- */
+.calculator {
+  width: min(100%, 360px);
+  padding: 20px;
+  border-radius: 32px;
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 0 0 1px rgba(255, 79, 163, 0.12),
+    0 0 70px rgba(139, 92, 246, 0.40),
+    0 30px 70px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* ---------- Screen ---------- */
+.screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  min-height: 118px;
+  padding: 14px 18px;
+  border-radius: 22px;
+  border: 1px solid rgba(216, 180, 254, 0.20);
+  background: rgba(12, 3, 24, 0.70);
+  text-align: right;
+  font-family: "Chakra Petch", "Courier New", monospace;
+  box-shadow:
+    inset 0 4px 14px rgba(0, 0, 0, 0.6),
+    0 0 24px rgba(139, 92, 246, 0.22);
+}
+
+.expression {
+  min-height: 1.5em;
+  font-size: 1.05rem;
+  color: var(--lilac-dim);
+  text-shadow: 0 0 8px rgba(183, 155, 224, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Neon glow on the big number */
+.result {
+  font-size: 2.7rem;
+  line-height: 1.15;
+  color: #ffe3f4;
+  text-shadow:
+    0 0 8px rgba(255, 79, 163, 0.90),
+    0 0 24px rgba(255, 79, 163, 0.55),
+    0 0 44px rgba(139, 92, 246, 0.55);
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.result::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Keys ---------- */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.key {
+  height: 64px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1.45rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow:
+    0 5px 0 rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.06s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.key:hover {
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 5px 0 rgba(0, 0, 0, 0.38),
+    0 0 20px rgba(139, 92, 246, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Pressed key sinks down */
+.key:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.38),
+    0 0 20px rgba(139, 92, 246, 0.50);
+}
+
+.key:focus-visible {
+  outline: 3px solid var(--lilac);
+  outline-offset: 3px;
+}
+
+/* % and backspace */
+.key-fn {
+  color: var(--lilac);
+}
+
+/* Clear: pink outline + glow */
+.key-clear {
+  color: #ff7ab8;
+  font-weight: 600;
+  border-color: rgba(255, 79, 163, 0.55);
+  text-shadow: 0 0 10px rgba(255, 79, 163, 0.8);
+}
+
+/* Operators: violet to magenta gradient */
+.key-op {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.28);
+  background: linear-gradient(145deg, #8b5cf6, #c14bd6);
+  box-shadow:
+    0 5px 0 #4a2a96,
+    0 0 20px rgba(139, 92, 246, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+
+.key-op:hover {
+  background: linear-gradient(145deg, #9a70ff, #d25ae6);
+  box-shadow:
+    0 5px 0 #4a2a96,
+    0 0 30px rgba(193, 75, 214, 0.70),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+
+.key-op:active {
+  box-shadow:
+    0 1px 0 #4a2a96,
+    0 0 30px rgba(193, 75, 214, 0.70);
+}
+
+/* Equals: hot pink, the brightest key */
+.key-equals {
+  color: #fff;
+  font-weight: 600;
+  border-color: rgba(255, 255, 255, 0.35);
+  background: linear-gradient(145deg, #ff5fb0, #e0357f);
+  box-shadow:
+    0 5px 0 #961d55,
+    0 0 28px rgba(255, 79, 163, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.key-equals:hover {
+  background: linear-gradient(145deg, #ff75bd, #ee4491);
+  box-shadow:
+    0 5px 0 #961d55,
+    0 0 40px rgba(255, 79, 163, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.key-equals:active {
+  box-shadow:
+    0 1px 0 #961d55,
+    0 0 40px rgba(255, 79, 163, 0.85);
+}
+
+.key-zero {
+  grid-column: span 2;
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 380px) {
+  .calculator {
+    padding: 16px;
+    border-radius: 26px;
+  }
+
+  .keys {
+    gap: 10px;
+  }
+
+  .key {
+    height: 56px;
+    font-size: 1.3rem;
+  }
+
+  .result {
+    font-size: 2.3rem;
+  }
+}
+
+/* Respect users who don't want motion */
+@media (prefers-reduced-motion: reduce) {
+  .key {
+    transition: none;
+  }
+}

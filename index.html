@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Calculator</title>
+
+  <!-- Fonts (if offline, the browser just uses the fallback fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="calculator">
+
+    <!-- Screen: small line on top shows the expression, big line shows the number -->
+    <section class="screen" aria-live="polite">
+      <div class="expression" id="expression"></div>
+      <div class="result" id="result">0</div>
+    </section>
+
+    <!-- Keys: every button has a "value" that script.js reads -->
+    <section class="keys">
+      <button type="button" class="key key-clear" value="C" aria-label="Clear">C</button>
+      <button type="button" class="key key-fn" value="backspace" aria-label="Backspace">⌫</button>
+      <button type="button" class="key key-fn" value="%" aria-label="Modulus">%</button>
+      <button type="button" class="key key-op" value="/" aria-label="Divide">÷</button>
+
+      <button type="button" class="key" value="7">7</button>
+      <button type="button" class="key" value="8">8</button>
+      <button type="button" class="key" value="9">9</button>
+      <button type="button" class="key key-op" value="*" aria-label="Multiply">×</button>
+
+      <button type="button" class="key" value="4">4</button>
+      <button type="button" class="key" value="5">5</button>
+      <button type="button" class="key" value="6">6</button>
+      <button type="button" class="key key-op" value="-" aria-label="Subtract">−</button>
+
+      <button type="button" class="key" value="1">1</button>
+      <button type="button" class="key" value="2">2</button>
+      <button type="button" class="key" value="3">3</button>
+      <button type="button" class="key key-op" value="+" aria-label="Add">+</button>
+
+      <button type="button" class="key key-zero" value="0">0</button>
+      <button type="button" class="key" value="." aria-label="Decimal point">.</button>
+      <button type="button" class="key key-equals" value="=" aria-label="Equals">=</button>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
